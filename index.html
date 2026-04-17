@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timber Tetris</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="game-wrap">
+      <div class="topbar">
+        <div>
+          <h1>Timber Tetris</h1>
+          <div class="subtitle">Retro puzzle blocks carved from different woods</div>
+        </div>
+        <div class="subtitle">Arrows move, <span class="key">Space</span> drop</div>
+      </div>
+      <div class="stage">
+        <canvas id="game" width="300" height="600" aria-label="Tetris game board"></canvas>
+      </div>
+      <div id="overlay" class="overlay visible" aria-live="polite">
+        <div class="overlay-card">
+          <h2 id="overlayTitle">Press Start</h2>
+          <p id="overlayText">Use the arrow keys to move and rotate. Press space to hard drop the wooden blocks.</p>
+          <div class="overlay-actions">
+            <button id="overlayStartBtn">Start Game</button>
+            <button id="overlayMuteBtn" class="secondary" type="button">Sound On</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="label">Score</div>
+          <div id="score" class="value">0</div>
+        </div>
+        <div class="stat">
+          <div class="label">Best</div>
+          <div id="best" class="value">0</div>
+        </div>
+        <div class="stat">
+          <div class="label">Lines</div>
+          <div id="lines" class="value">0</div>
+        </div>
+        <div class="stat">
+          <div class="label">Level</div>
+          <div id="level" class="value">1</div>
+        </div>
+      </div>
+
+      <div class="next-box">
+        <div class="label">Next Wood</div>
+        <canvas id="next" width="120" height="120" aria-label="Next piece preview"></canvas>
+      </div>
+
+      <div class="instructions">
+        <div><span class="key">←</span><span class="key">→</span> move</div>
+        <div><span class="key">↑</span> rotate</div>
+        <div><span class="key">↓</span> soft drop</div>
+        <div><span class="key">Space</span> hard drop</div>
+        <div><span class="key">R</span> restart</div>
+        <div><span class="key">P</span> pause</div>
+      </div>
+
+      <div class="buttons">
+        <button id="startBtn">Start / Restart</button>
+        <button id="pauseBtn" class="secondary">Pause</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>
